@@ -23,8 +23,6 @@ Camera Arducam IMX519 → pipeline video trong PL → CNN INT8 `leafres96` (15 l
 | `tb/` | Testbench SystemVerilog kiểu class, testcase và báo cáo kết quả (`tc_reports/`) |
 | `scripts/jtag_run.tcl` | Nạp và chạy trên board bằng XSDB |
 
-**Không có mã nguồn RTL của 4 IP do nhóm viết.**
-
 ## Yêu cầu
 
 - AMD Vivado + Vitis **2025.1** (part `xck26-sfvc784-2LV-c`)
