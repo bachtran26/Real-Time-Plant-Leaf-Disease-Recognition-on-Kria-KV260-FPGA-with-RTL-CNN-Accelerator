@@ -69,3 +69,7 @@ PolyForm **chỉ áp dụng cho phần nhóm tự viết**. Nhóm không có quy
 
 - Mẫu và thư viện của AMD/Xilinx: BSP và platform trong `vitis/kv260_vcm_plat/`, PMUFW `vitis/kv260_pmufw/`, các file từ mẫu lwIP Echo Server trong `vitis/leaf_web/src/` (`platform*.c`, `platform*.h`, `echo.c`, `sfp.c`, `si5324.c`, `i2c_access.c`, `iic_phyreset.c`, `lscript.ld`, file CMake), IP có sẵn của Vivado trong block design, `psu_init` trong `.xsa`.
 - lwIP: web server `vitis/leaf_web/src/httpd/` (`httpd.c`, `fs.c`, `fsdata.h`, `httpd_structs.h`; giấy phép BSD của Swedish Institute of Computer Science). Riêng `fsdata.c` là trang web của nhóm, sinh từ `web/`.
+
+## Dùng cho mục đích thương mại
+
+Muốn dùng bất kỳ phần nào do nhóm viết vào mục đích thương mại, vui lòng liên hệ nhóm để được cấp giấy phép thương mại riêng: bachtran26@gmail.com, robert.h.nguyen01@gmail.com, thanhphat02122003@gmail.com.
