@@ -63,13 +63,23 @@ Clone repo vào đường dẫn **không có dấu cách**.
 ## Chạy trên board
 
 1. Cắm camera, HDMI, Ethernet và micro-USB vào KV260, cấp nguồn. Mở terminal UART1 của board (115200 8N1).
+
+   <img src="images/board_setup.jpg" alt="KV260 nối camera IMX519, HDMI, Ethernet và micro-USB" width="600">
+
 2. Mở Vitis 2025.1 → **Vitis → XSDB Console**, gõ (dùng dấu `/` trong đường dẫn):
    ```tcl
    cd <thư mục repo>/scripts
    source jtag_run.tcl
    ```
    Script giải nén `psu_init.tcl` và bitstream từ `deploy/imx519_vcm.xsa`, reset board, nạp PMUFW, khởi tạo PS, nạp bitstream rồi chạy `vitis/leaf_web/build/leaf_web.elf` trên lõi A53 #0. Kết thúc in `da nap xong, xem log uart`.
+
+   <img src="images/log_vitis.jpg" alt="XSDB Console báo nạp xong, UART in Board IP và Web server started" width="800">
+
 3. Đọc dòng `Board IP:` trên UART (không có DHCP thì board dùng `192.168.1.7`), mở `http://<IP>/` trên trình duyệt. Luồng video MJPEG ở cổng 8080; HDMI hiện video kèm khung và tên bệnh.
+
+   <img src="images/web_dashboard.jpg" alt="Trang web: video, kết quả CNN, điều khiển camera, thông số" width="800">
+
+   <img src="images/hdmi_demo.jpg" alt="Màn hình HDMI hiện video camera, laptop mở trang web" width="400">
 
 ## Giấy phép
 
