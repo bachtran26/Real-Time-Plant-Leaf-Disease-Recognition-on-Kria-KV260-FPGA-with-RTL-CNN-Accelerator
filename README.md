@@ -39,17 +39,6 @@ Workspace Vitis có đường dẫn rất sâu (dài hơn 260 ký tự nếu đ�
   ```
 - **Nếu tải *Download ZIP*:** giải nén bằng [7-Zip](https://www.7-zip.org/) (không bị giới hạn 260 ký tự), rồi chuyển nội dung thư mục `…-main` vào thư mục ngắn như `D:\kv260`.
 
-## Chạy trên board
-
-1. Cắm camera, HDMI, Ethernet và micro-USB vào KV260, cấp nguồn. Mở terminal UART1 của board (115200 8N1).
-2. Mở Vitis 2025.1 → **Vitis → XSDB Console**, gõ (dùng dấu `/` trong đường dẫn):
-   ```tcl
-   cd <thư mục repo>/scripts
-   source jtag_run.tcl
-   ```
-   Script giải nén `psu_init.tcl` và bitstream từ `deploy/imx519_vcm.xsa`, reset board, nạp PMUFW, khởi tạo PS, nạp bitstream rồi chạy `vitis/leaf_web/build/leaf_web.elf` trên lõi A53 #0. Kết thúc in `da nap xong, xem log uart`.
-3. Đọc dòng `Board IP:` trên UART (không có DHCP thì board dùng `192.168.1.7`), mở `http://<IP>/` trên trình duyệt. Luồng video MJPEG ở cổng 8080; HDMI hiện video kèm khung và tên bệnh.
-
 ## Xem block design trong Vivado
 
 Vivado 2025.1 → **Tcl Console**:
@@ -58,7 +47,6 @@ Vivado 2025.1 → **Tcl Console**:
 open_project <thư mục repo>/vivado/imx519_vcm/imx519_vcm.xpr
 open_bd_design [get_files design_1.bd]
 ```
-
 ## Sửa và build lại app Vitis
 
 Clone repo vào đường dẫn **không có dấu cách**.
@@ -71,6 +59,17 @@ Clone repo vào đường dẫn **không có dấu cách**.
    Script đổi đường dẫn cũ trong `vitis/` thành thư mục repo hiện tại (chạy lại nhiều lần không sao).
 2. Vitis 2025.1 → **File → Open Workspace** → `<thư mục repo>/vitis` → build `kv260_vcm_plat` rồi `leaf_web`.
 3. `scripts/jtag_run.tcl` luôn nạp `vitis/leaf_web/build/leaf_web.elf` mới nhất.
+
+## Chạy trên board
+
+1. Cắm camera, HDMI, Ethernet và micro-USB vào KV260, cấp nguồn. Mở terminal UART1 của board (115200 8N1).
+2. Mở Vitis 2025.1 → **Vitis → XSDB Console**, gõ (dùng dấu `/` trong đường dẫn):
+   ```tcl
+   cd <thư mục repo>/scripts
+   source jtag_run.tcl
+   ```
+   Script giải nén `psu_init.tcl` và bitstream từ `deploy/imx519_vcm.xsa`, reset board, nạp PMUFW, khởi tạo PS, nạp bitstream rồi chạy `vitis/leaf_web/build/leaf_web.elf` trên lõi A53 #0. Kết thúc in `da nap xong, xem log uart`.
+3. Đọc dòng `Board IP:` trên UART (không có DHCP thì board dùng `192.168.1.7`), mở `http://<IP>/` trên trình duyệt. Luồng video MJPEG ở cổng 8080; HDMI hiện video kèm khung và tên bệnh.
 
 ## Giấy phép
 
