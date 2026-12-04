@@ -1,0 +1,4 @@
+domain_path: D:\FPT_JETKING\SEM4\prj\imx519_kv260_cnn_hdmi\vitis\kv260_vcm_plat\export\kv260_vcm_plat\sw\standalone_psu_pmu_0
+app_src_dir: C:\Xilinx\2025.1\Vitis\data\embeddedsw\lib\sw_apps\zynqmp_pmufw
+template: zynqmp_pmufw
+lang: c

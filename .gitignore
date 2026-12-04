@@ -1,0 +1,41 @@
+# chi dua len git vivado imx519_vcm, ip, vitis leaf_web, tb va script tcl; khong co file bat
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/constr/
+!/ip/
+!/tb/
+!/web/
+!/vivado/
+/vivado/*
+!/vivado/imx519_vcm/
+!/vitis/
+!/deploy/
+/deploy/*
+!/deploy/imx519_vcm.xsa
+!/scripts/
+/scripts/*
+!/scripts/*.tcl
+*.bat
+/tb/*/rtl/
+/ip/*/src/
+# file sinh lai cua vivado, trong .gen co ban sao rtl doc duoc
+*.cache/
+*.gen/
+*.runs/
+*.sim/
+*.ip_user_files/
+.Xil/
+xsim.dir/
+*.jou
+*.log
+*.str
+*.wdb
+*.pb
+# file sinh lai cua vitis, hai file elf duoc them bang git add -f
+vitis/*/build/*
+vitis/_ide/logs/
+vitis/_ide/workspace_journal*.py
+compile_commands.json
+__pycache__/

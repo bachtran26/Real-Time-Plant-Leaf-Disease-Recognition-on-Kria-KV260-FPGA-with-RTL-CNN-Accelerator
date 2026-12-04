@@ -1,0 +1,35 @@
+create libxil.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/zdma/src/libzdma.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/wdtps/src/libwdtps.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src/libvideo_common.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/v_frmbuf_wr/src/libv_frmbuf_wr.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/v_demosaic/src/libv_demosaic.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/usbpsu/src/libusbpsu.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/uartps/src/libuartps.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/ttcps/src/libttcps.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/sysmonpsu/src/libsysmonpsu.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/spips/src/libspips.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/sdps/src/libsdps.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/scugic/src/libscugic.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/rtcpsu/src/librtcpsu.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/resetps/src/libresetps.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/qspipsu/src/libqspipsu.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/mipicsiss/src/libmipicsiss.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/ipipsu/src/libipipsu.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/iicps/src/libiicps.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/gpiops/src/libgpiops.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/gpio/src/libgpio.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/emacps/src/libemacps.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/dppsu/src/libdppsu.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/dphy/src/libdphy.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/dpdma/src/libdpdma.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/ddrcpsu/src/libddrcpsu.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/csudma/src/libcsudma.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/csi/src/libcsi.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/coresightps_dcc/src/libcoresightps_dcc.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/clockps/src/libclockps.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/bram/src/libbram.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/axipmon/src/libaxipmon.a
+addlib D:/FPT_JETKING/SEM4/prj/imx519_kv260_cnn_hdmi/vitis/kv260_vcm_plat/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/avbuf/src/libavbuf.a
+save
+end

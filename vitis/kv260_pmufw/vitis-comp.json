@@ -1,0 +1,17 @@
+{
+  "name": "kv260_pmufw",
+  "type": "HOST",
+  "platform": "kv260_vcm_plat",
+  "domain": "standalone_psu_pmu_0",
+  "cpuInstance": "psu_pmu_0",
+  "cpuType": "psu_pmu",
+  "os": "standalone",
+  "configuration": {
+    "componentType": "HOST",
+    "hostToolchainConfigurations": []
+  },
+  "domainRealName": "standalone_psu_pmu_0",
+  "useSysrootToolchain": false,
+  "applicationFlow": "EMBEDDED",
+  "template": "zynqmp_pmufw"
+}

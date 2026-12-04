@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf Disease AI — Kria KV260</title>
+<style>
+:root { --bg: #0d1210; --card: #151d19; --line: #24302a; --txt: #e3ebe6; --mut: #8a9a91; --acc: #3ccf6e; --bad: #ff5c5c; --warn: #f0b429; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; background: var(--bg); color: var(--txt); font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 14px; }
+header { display: flex; align-items: center; gap: 14px; padding: 14px 18px; margin-bottom: 16px; background: linear-gradient(90deg, #12291c, var(--card)); border: 1px solid var(--line); border-left: 4px solid var(--acc); border-radius: 10px; }
+header h1 { flex: 1; margin: 0; font-size: 19px; line-height: 1.35; letter-spacing: .3px; }
+header .sub { margin-top: 4px; color: var(--mut); font-size: 12px; font-weight: normal; letter-spacing: 0; }
+header .team { flex: none; padding-left: 16px; border-left: 1px solid var(--line); text-align: right; }
+header .team .t1 { font-size: 19px; font-weight: bold; line-height: 1.35; letter-spacing: .3px; }
+.pill { white-space: nowrap; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: #2a1d1d; color: var(--bad); border: 1px solid #4a2a2a; }
+.pill.on { background: #13301f; color: var(--acc); border-color: #1f5a35; }
+.vid .pill { position: absolute; top: 10px; left: 10px; background: rgba(0, 0, 0, .6); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card h2 { margin: 0 0 10px; font-size: 12px; font-weight: 600; color: var(--mut); text-transform: uppercase; letter-spacing: 1px; }
+.side { display: flex; flex-direction: column; gap: 16px; }
+.vid { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+.vid img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+button { font: inherit; padding: 7px 16px; border-radius: 7px; border: 1px solid #2f5a40; background: #1a3526; color: var(--txt); cursor: pointer; }
+button:hover { background: #22462f; }
+button:disabled { opacity: .45; cursor: default; }
+button.main { background: var(--acc); border-color: var(--acc); color: #06140c; font-weight: 600; }
+.res { font-size: 24px; font-weight: 700; line-height: 1.25; min-height: 60px; }
+.res.ok { color: var(--acc); }
+.res.bad { color: var(--bad); }
+.res.mut { color: var(--mut); }
+.bar { height: 10px; margin: 12px 0 6px; background: #0b100e; border-radius: 6px; overflow: hidden; }
+.bar div { height: 100%; width: 0; background: var(--mut); transition: width .4s; }
+.res.ok + .bar div { background: var(--acc); }
+.res.bad + .bar div { background: var(--bad); }
+.small { color: var(--mut); font-size: 12px; }
+.ctl label { display: grid; grid-template-columns: 128px 1fr 44px; align-items: center; gap: 8px; margin: 9px 0; font-size: 13px; color: var(--mut); }
+.ctl label span { text-align: right; font-variant-numeric: tabular-nums; color: var(--txt); }
+input[type=range] { width: 100%; accent-color: var(--acc); }
+.ctlhead { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.ctlhead h2 { flex: 1; margin: 0; }
+.warn { color: var(--warn); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; margin: 0; }
+dt { color: var(--mut); }
+dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.g { color: var(--acc); }
+.b { color: var(--bad); }
+ul { list-style: none; margin: 0; padding: 0; }
+#hist li { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+#hist li:last-child { border-bottom: 0; }
+#hist .t { color: var(--mut); font-variant-numeric: tabular-nums; }
+#hist .n { flex: 1; }
+#shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+#shots a { display: block; color: var(--mut); font-size: 11px; text-decoration: none; }
+#shots img { width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; margin-bottom: 3px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } header { flex-wrap: wrap; } header h1, header .team .t1 { font-size: 16px; } header .team { padding-left: 0; border-left: 0; text-align: left; } }
+</style>
+</head>
+<body>
+<header>
+<h1>HỆ THỐNG NHẬN DẠNG BỆNH LÁ CÂY THỜI GIAN THỰC TRÊN FPGA KRIA KV260<br>SỬ DỤNG BỘ TĂNG TỐC CNN BẰNG RTL
+<div class="sub">Camera IMX519 → PL (demosaic, overlay, leaf_pp, CNN INT8) → DDR → Web + HDMI · bare-metal lwIP trên Cortex-A53</div></h1>
+<div class="team">
+<div class="t1">Group 7 - C1.2503.E1 - Semester IV</div>
+<div class="sub">Trần Xuân Bách, Nguyễn Hà Khôi, Huỳnh Phương Thanh Phát</div>
+</div>
+</header>
+
+<div class="grid">
+<div class="card">
+<div class="vid">
+<img id="snap" alt="">
+<span id="link" class="pill">● đang kết nối…</span>
+</div>
+<div class="tools">
+<button class="main" onclick="shoot()">Chụp ảnh</button>
+<span id="shotmsg" class="small"></span>
+</div>
+</div>
+
+<div class="side">
+<div class="card">
+<h2>Kết quả CNN</h2>
+<div id="res" class="res mut">Đang chờ kết quả CNN…</div>
+<div class="bar"><div id="confbar"></div></div>
+<div id="resinfo" class="small"></div>
+</div>
+
+<div class="card ctl">
+<div class="ctlhead"><h2>Điều khiển camera</h2><button id="autobtn" onclick="startAuto()">Auto</button></div>
+<div class="small"><span id="autost"></span> <span id="msg"></span></div>
+<label>Lens (0–4095)<input type="range" id="focus" min="0" max="4095" step="16"><span id="focus_v"></span></label>
+<label>Phơi sáng (dòng)<input type="range" id="exp" min="20" max="1148" step="4"><span id="exp_v"></span></label>
+<label>Gain (0–960)<input type="range" id="gain" min="0" max="960" step="8"><span id="gain_v"></span></label>
+<label>WB đỏ (×256)<input type="range" id="wb_r" min="256" max="1024" step="4"><span id="wb_r_v"></span></label>
+<label>WB xanh dương (×256)<input type="range" id="wb_b" min="256" max="1024" step="4"><span id="wb_b_v"></span></label>
+</div>
+</div>
+</div>
+
+<div class="cards">
+<div class="card"><h2>Thông số</h2><dl id="tbl"></dl></div>
+<div class="card"><h2>HDMI</h2><dl id="hdmi"></dl></div>
+<div class="card"><h2>Lịch sử kết quả</h2><ul id="hist"><li class="small">Chưa có kết quả.</li></ul></div>
+<div class="card"><h2>Ảnh đã chụp</h2><div id="shots" class="small">Bấm “Chụp ảnh” để lưu khung hiện tại.</div></div>
+</div>
+
+<script>
+var snapRate = 0, lastFrames = -1, lastT = 0, lastCls = -1, hist = [], shots = [];
+var rows = [
+  ['Khung/giây (PL)', function (s) { return s.fps; }],
+  ['Ảnh web/giây', function (s) { return snapRate.toFixed(1) + (s.stream.clients ? '' : ' (chưa xem)'); }],
+  ['Mã hoá JPEG 1280×720', function (s) { return s.mc.cores ? s.mc.cores + ' lõi phụ, ' + (s.mc.us / 1000).toFixed(1) + ' ms, ' + (s.mc.bytes / 1024).toFixed(0) + ' KB' : 'chỉ lõi 0, ' + (s.jpg_us / 1000).toFixed(1) + ' ms'; }],
+  ['Phơi sáng / gain', function (s) { return s.set.exp + ' / ' + s.set.gain; }],
+  ['WB R / B (×256)', function (s) { return s.set.wb_r + ' / ' + s.set.wb_b; }],
+  ['Lens', function (s) { return s.set.focus; }],
+  ['Ô nhận dạng', function (s) { return s.track.leaf ? s.roi.size + ' px (' + s.roi.x0 + ', ' + s.roi.y0 + ')' : 'chưa thấy lá'; }],
+  ['Số lần chạy CNN', function (s) { return s.res.runs; }],
+  ['Số ảnh đã chụp', function (s) { return s.snaps; }]
+];
+
+// ghi cac cap ten - gia tri vao the dl
+function fillList(id, list) {
+  var h = '';
+  list.forEach(function (r) { h += '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; });
+  document.getElementById(id).innerHTML = h;
+}
+
+// doc status.json roi cap nhat moi the tren trang
+function loadStatus() {
+  fetch('/status.json').then(function (r) { return r.json(); }).then(function (s) {
+    var now = Date.now();
+    if (lastFrames >= 0 && now > lastT) snapRate = (s.stream.frames - lastFrames) * 1000 / (now - lastT);
+    lastFrames = s.stream.frames;
+    lastT = now;
+    fillList('tbl', rows.map(function (r) { return [r[0], r[1](s)]; }));
+    setLink(true);
+    showResult(s);
+    showHdmi(s);
+    addHistory(s);
+    initControls(s);
+    showAuto(s);
+  }).catch(function () { setLink(false); }).then(function () { setTimeout(loadStatus, 1000); });
+}
+
+// doi nhan ket noi board o goc tren
+function setLink(on) {
+  var e = document.getElementById('link');
+  e.className = on ? 'pill on' : 'pill';
+  e.textContent = on ? '● Video livestreaming from AMD Kria KV260 Vision Ai' : '● Mất kết nối board';
+}
+
+// hien trang thai cong hdmi (displayport cua ps)
+function showHdmi(s) {
+  var h = s.hdmi, on = h.sink > 0, unk = h.sink < 0 && h.conn;
+  fillList('hdmi', [
+    ['Màn hình', on ? '<span class="g">đã cắm</span>' : (unk ? '<span class="warn">không rõ</span>' : '<span class="b">chưa cắm</span>')],
+    ['Đường truyền', on ? (h.ok ? '<span class="g">ổn định</span>' : '<span class="b">chưa ổn</span>') : '—'],
+    ['Số lane', on ? h.lanes : '—'],
+    ['Tốc độ / lane', on && h.rate ? (h.rate * 0.27).toFixed(2) + ' Gbps' : '—'],
+    ['Chế độ', on && h.ok ? '1920×1080 @ 60 Hz' : '—']
+  ]);
+}
+
+// them dong lich su moi khi cnn doi lop chac chan
+function addHistory(s) {
+  if (!s.track.leaf) lastCls = -1;
+  if (!s.track.leaf || s.load.rc !== 0 || s.res.runs === 0 || s.res.conf < 500 || s.res.cls === lastCls) return;
+  lastCls = s.res.cls;
+  hist.unshift({ t: new Date().toLocaleTimeString('vi-VN'), n: s.res.name, c: s.res.conf / 10, ok: s.res.name.indexOf('healthy') >= 0 });
+  hist = hist.slice(0, 8);
+  document.getElementById('hist').innerHTML = hist.map(function (e) {
+    return '<li><span class="t">' + e.t + '</span><span class="n ' + (e.ok ? 'g' : 'b') + '">' + e.n + '</span><span>' + e.c.toFixed(1) + '%</span></li>';
+  }).join('');
+}
+
+// chup mot anh jpeg tu board, giu ban sao trong trinh duyet de xem va tai ve
+function shoot() {
+  var m = document.getElementById('shotmsg'), ext = 'jpg';
+  m.textContent = 'đang chụp…';
+  fetch('/snap.jpg?t=' + Date.now()).then(function (r) { return r.blob(); }).then(function (b) {
+    var d = new Date(), name = 'leaf_' + new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 19).replace(/[-:T]/g, '') + '.' + ext;
+    shots.unshift({ url: URL.createObjectURL(b), name: name, kb: (b.size / 1024).toFixed(1) });
+    shots.slice(4).forEach(function (e) { URL.revokeObjectURL(e.url); });
+    shots = shots.slice(0, 4);
+    document.getElementById('shots').innerHTML = shots.map(function (e) {
+      return '<a href="' + e.url + '" download="' + e.name + '"><img src="' + e.url + '" alt="">' + e.name + ' · ' + e.kb + ' KB</a>';
+    }).join('');
+    m.textContent = 'đã chụp ' + name + ' (bấm ảnh để tải về)';
+  }).catch(function () { m.textContent = 'chụp lỗi'; });
+}
+
+var ctlInit = false, ctlNames = ['focus', 'exp', 'gain', 'wb_r', 'wb_b'];
+
+// lan dau co status thi dat thanh truot theo gia tri dang dung tren board
+function initControls(s) {
+  if (ctlInit) return;
+  var cur = { focus: s.set.focus, exp: s.set.exp, gain: s.set.gain, wb_r: s.set.wb_r, wb_b: s.set.wb_b };
+  ctlNames.forEach(function (n) {
+    var el = document.getElementById(n);
+    el.value = cur[n];
+    document.getElementById(n + '_v').textContent = cur[n];
+    el.oninput = function () { document.getElementById(n + '_v').textContent = el.value; };
+    el.onchange = function () { sendSet(n, el.value); };
+  });
+  ctlInit = true;
+}
+
+var lastAuto = '';
+
+// hien trang thai tu chinh (vang dang chinh, xanh da xong); vua xong thi lay lai gia tri moi cho thanh truot
+function showAuto(s) {
+  var st = s.auto.state, busy = st !== 'tat' && st !== 'xong', e = document.getElementById('autost');
+  e.textContent = st === 'tat' ? '' : (busy ? 'Đang tinh chỉnh' : 'Đã tinh chỉnh');
+  e.className = busy ? 'warn' : 'g';
+  document.getElementById('autobtn').disabled = busy;
+  if (st === 'xong' && lastAuto !== 'xong' && lastAuto !== '') ctlInit = false;
+  lastAuto = st;
+}
+
+// bam nut auto: board tu chinh phoi sang, can bang trang, lay net
+function startAuto() {
+  lastAuto = 'bat dau';
+  sendSet('auto', 1);
+}
+
+// gui mot gia tri moi len board qua set.cgi, thong bao tu xoa sau 2,5 giay (nut auto khong bao)
+function sendSet(name, value) {
+  var m = document.getElementById('msg'), show = name !== 'auto';
+  m.textContent = show ? 'đang gửi ' + name + ' = ' + value + '…' : '';
+  fetch('/set.cgi?' + name + '=' + value).then(function (r) { return r.json(); })
+    .then(function () { if (show) m.textContent = 'đã đặt ' + name + ' = ' + value; })
+    .catch(function () { m.textContent = 'gửi lỗi'; })
+    .then(function () { setTimeout(function () { m.textContent = ''; }, 2500); });
+}
+
+// hien ten benh, thanh do tin cay; xanh neu la khoe, do neu la benh
+function showResult(s) {
+  var e = document.getElementById('res'), bar = document.getElementById('confbar'), inf = document.getElementById('resinfo');
+  if (s.load.rc !== 0 || s.res.runs === 0) {
+    e.className = 'res mut';
+    e.textContent = 'Đang chờ kết quả CNN…';
+    bar.style.width = '0';
+    inf.textContent = s.load.rc !== 0 ? 'nạp blob CNN: chưa xong / lỗi ' + s.load.rc : '';
+    return;
+  }
+  if (!s.track.leaf) {
+    e.className = 'res mut';
+    e.textContent = 'Chưa thấy lá';
+    bar.style.width = '0';
+    inf.textContent = 'Đưa lá vào khung hình camera';
+    return;
+  }
+  var conf = s.res.conf / 10, healthy = s.res.name.indexOf('healthy') >= 0;
+  e.className = 'res ' + (conf < 50 ? 'mut' : (healthy ? 'ok' : 'bad'));
+  e.textContent = (conf < 50 ? 'Không chắc: ' : '') + s.res.name;
+  bar.style.width = conf.toFixed(1) + '%';
+  inf.textContent = 'Độ tin cậy ' + conf.toFixed(1) + '% · ' + (healthy ? 'lá khoẻ' : 'lá bệnh') + ' · lần chạy ' + s.res.runs;
+}
+
+// mo luong mjpeg cong 8080, loi thi mo lai sau 2 giay
+function openStream() {
+  var img = document.getElementById('snap');
+  img.onerror = function () { setTimeout(openStream, 2000); };
+  img.src = 'http://' + location.hostname + ':8080/?t=' + Date.now();
+}
+
+loadStatus();
+openStream();
+</script>
+</body>
+</html>

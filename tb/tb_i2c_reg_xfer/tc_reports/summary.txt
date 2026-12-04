@@ -1,0 +1,10 @@
+TESTCASE                       RESULT
+------------------------------------------
+test_0                         PASS
+test_1                         PASS
+test_2                         PASS
+test_3                         PASS
+test_4                         PASS
+test_5                         PASS
+------------------------------------------
+TOTAL: 6  PASS: 6  FAIL: 0

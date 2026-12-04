@@ -1,0 +1,4 @@
+set(DRIVER_INSTANCES "mipi_csi2_rx_rx@0")
+set(DRIVER_PROP_0_LIST "xlnx,mipi-csi2-rx-ctrl-1.0;0x0;0x2;0x0;0x1;0x0;0x0")
+set(DRIVER_OPTPROP_0_LIST "")
+list(APPEND TOTAL_DRIVER_PROP_LIST DRIVER_PROP_0_LIST)

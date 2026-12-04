@@ -1,0 +1,116 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.305591",
+   "Default View_TopLeft":"-121,-1168",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
+#  -string -flagsOSRD
+preplace port iic -pg 1 -lvl 19 -x 6360 -y 250 -defaultsOSRD
+preplace port mipi_phy_if -pg 1 -lvl 0 -x 0 -y 700 -defaultsOSRD
+preplace port port-id_cam_en -pg 1 -lvl 19 -x 6360 -y 270 -defaultsOSRD
+preplace portBus fan_en_b -pg 1 -lvl 19 -x 6360 -y 790 -defaultsOSRD
+preplace inst zynq_ps -pg 1 -lvl 10 -x 3400 -y 1020 -defaultsOSRD -resize 549 155
+preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 120 -y 1000 -defaultsOSRD
+preplace inst rst_video -pg 1 -lvl 2 -x 410 -y 980 -defaultsOSRD
+preplace inst rst_ctrl -pg 1 -lvl 2 -x 410 -y 800 -defaultsOSRD
+preplace inst cam_ctrl -pg 1 -lvl 17 -x 5850 -y 350 -defaultsOSRD
+preplace inst cam_gpio -pg 1 -lvl 12 -x 4260 -y 650 -defaultsOSRD
+preplace inst sl_start -pg 1 -lvl 16 -x 5530 -y 70 -defaultsOSRD
+preplace inst sl_stream -pg 1 -lvl 16 -x 5530 -y 170 -defaultsOSRD
+preplace inst sl_focus_v -pg 1 -lvl 16 -x 5530 -y 270 -defaultsOSRD
+preplace inst sl_regwr_v -pg 1 -lvl 16 -x 5530 -y 470 -defaultsOSRD
+preplace inst sl_reg_data -pg 1 -lvl 16 -x 5530 -y 670 -defaultsOSRD
+preplace inst sl_reg_addr -pg 1 -lvl 16 -x 5530 -y 570 -defaultsOSRD
+preplace inst sl_focus_pos -pg 1 -lvl 16 -x 5530 -y 370 -defaultsOSRD
+preplace inst cam_status -pg 1 -lvl 18 -x 6210 -y 420 -defaultsOSRD
+preplace inst const_zero2 -pg 1 -lvl 17 -x 5850 -y 550 -defaultsOSRD
+preplace inst const_fan_on -pg 1 -lvl 18 -x 6210 -y 790 -defaultsOSRD
+preplace inst mipi_csi2_rx -pg 1 -lvl 3 -x 790 -y 760 -defaultsOSRD
+preplace inst raw10to8 -pg 1 -lvl 4 -x 1130 -y 730 -defaultsOSRD
+preplace inst demosaic -pg 1 -lvl 5 -x 1490 -y 740 -defaultsOSRD
+preplace inst frmbuf_wr -pg 1 -lvl 8 -x 2520 -y 810 -defaultsOSRD
+preplace inst smc_ctrl -pg 1 -lvl 11 -x 3900 -y 740 -defaultsOSRD
+preplace inst smc_mem -pg 1 -lvl 9 -x 2910 -y 990 -defaultsOSRD
+preplace inst irq_concat -pg 1 -lvl 9 -x 2910 -y 520 -defaultsOSRD
+preplace inst cnn_0 -pg 1 -lvl 14 -x 4920 -y 820 -defaultsOSRD
+preplace inst io_bram_ctrl -pg 1 -lvl 17 -x 5850 -y 970 -defaultsOSRD
+preplace inst io_bram_ctrl_bram -pg 1 -lvl 18 -x 6210 -y 1040 -defaultsOSRD
+preplace inst smc_cnn -pg 1 -lvl 15 -x 5210 -y 840 -defaultsOSRD
+preplace inst smc_io -pg 1 -lvl 16 -x 5530 -y 960 -defaultsOSRD
+preplace inst leaf_pp -pg 1 -lvl 12 -x 4260 -y 440 -defaultsOSRD
+preplace inst video_bc -pg 1 -lvl 6 -x 1870 -y 540 -defaultsOSRD
+preplace inst smc_cnnctl -pg 1 -lvl 13 -x 4620 -y 790 -defaultsOSRD
+preplace inst overlay_0 -pg 1 -lvl 7 -x 2200 -y 760 -defaultsOSRD
+preplace netloc axi_gpio_0_gpio_io_o 1 12 4 NJ 640 NJ 640 NJ 640 5390
+preplace netloc cam_ctrl_busy 1 17 1 6080 310n
+preplace netloc cam_ctrl_cam_en 1 17 2 6030J 270 NJ
+preplace netloc cam_ctrl_chip_id 1 17 1 6000 430n
+preplace netloc cam_ctrl_cmd_ready 1 17 1 6020 270n
+preplace netloc cam_ctrl_dbg_state 1 17 1 5990 450n
+preplace netloc cam_ctrl_err_code 1 17 1 6010 410n
+preplace netloc cam_ctrl_error 1 17 1 6050 370n
+preplace netloc cam_ctrl_init_done 1 17 1 6070 330n
+preplace netloc cam_ctrl_streaming 1 17 1 6060 350n
+preplace netloc cam_ctrl_vcm_err 1 17 1 6030 390n
+preplace netloc cam_status_dout 1 12 7 4440J 650 NJ 650 NJ 650 5380J 730 NJ 730 NJ 730 6340
+preplace netloc clk_wiz_0_clk_dphy 1 1 2 220 680 620J
+preplace netloc clk_wiz_0_clk_video 1 1 12 210 670 630 640 950 650 1290 650 1690 660 2070 630 2320 720 2720 1070 3080 870 3760 870 4100 810 NJ
+preplace netloc clk_wiz_0_locked 1 1 1 N 1020
+preplace netloc cnn_0_interrupt 1 8 7 2760 860 NJ 860 3740J 890 NJ 890 NJ 890 4760J 900 5060
+preplace netloc const_fan_on_dout 1 18 1 NJ 790
+preplace netloc demosaic_interrupt 1 5 4 1670 450 NJ 450 NJ 450 2760J
+preplace netloc frmbuf_wr_interrupt 1 8 1 2700 530n
+preplace netloc irq_concat_dout 1 9 1 3060 520n
+preplace netloc leaf_pp_res_class 1 6 7 2060 910 NJ 910 2730J 870 3070J 910 NJ 910 NJ 910 4410
+preplace netloc leaf_pp_res_logit 1 6 7 2080 930 NJ 930 2770J 910 3050J 920 NJ 920 NJ 920 4400
+preplace netloc leaf_pp_res_valid 1 6 7 2040 940 NJ 940 2760J 890 NJ 890 3710J 930 NJ 930 4420
+preplace netloc mipi_csi2_rx_csirxss_csi_irq 1 3 6 970 460 NJ 460 NJ 460 NJ 460 NJ 460 2700J
+preplace netloc rst_ctrl_interconnect_aresetn 1 2 14 580J 590 NJ 590 NJ 590 1710J 630 2020J 600 NJ 600 2710J 650 NJ 650 3730 940 NJ 940 4480 920 NJ 920 5070 990 NJ
+preplace netloc rst_ctrl_peripheral_aresetn 1 2 15 600 600 NJ 600 NJ 600 1660J 680 2020J 920 NJ 920 2750J 900 NJ 900 NJ 900 4120 760 4470J 680 4780 730 NJ 730 5360J 740 5700
+preplace netloc rst_video_interconnect_aresetn 1 2 7 580 1010 NJ 1010 NJ 1010 NJ 1010 NJ 1010 NJ 1010 NJ
+preplace netloc rst_video_peripheral_aresetn 1 2 10 610 630 960 630 1310 610 1720 670 2050 590 2330 430 NJ 430 NJ 430 NJ 430 4040
+preplace netloc sl_focus_pos_Dout 1 16 1 NJ 370
+preplace netloc sl_focus_v_Dout 1 16 1 5670J 270n
+preplace netloc sl_reg_addr_Dout 1 16 1 5680J 410n
+preplace netloc sl_reg_data_Dout 1 16 1 5710J 430n
+preplace netloc sl_regwr_v_Dout 1 16 1 5670J 390n
+preplace netloc sl_start_Dout 1 16 1 5710J 70n
+preplace netloc st_stream_Dout 1 16 1 5680J 170n
+preplace netloc xlconstant_0_dout 1 17 1 6080J 450n
+preplace netloc zynq_ps_pl_clk0 1 0 17 20 760 240 690 590 1080 NJ 1080 NJ 1080 NJ 1080 NJ 1080 NJ 1080 NJ 1080 3100 1120 3750 950 4110 790 4480 690 4770 740 5070 760 5390 760 5690
+preplace netloc zynq_ps_pl_resetn0 1 0 11 30 920 230 620 NJ 620 NJ 620 1290J 630 1700J 650 2060J 620 NJ 620 NJ 620 NJ 620 3700
+preplace netloc cam_ctrl_IIC 1 17 2 NJ 250 NJ
+preplace netloc cnn_0_m_axi_gmem 1 14 1 5060 810n
+preplace netloc demosaic_m_axis_video 1 5 1 1680 520n
+preplace netloc frmbuf_wr_m_axi_mm_video 1 8 1 2710 800n
+preplace netloc io_bram_ctrl_BRAM_PORTA 1 17 1 5990 970n
+preplace netloc leaf_pp_BRAM 1 12 6 4400 10 NJ 10 NJ 10 NJ 10 NJ 10 6040J
+preplace netloc leaf_pp_m_axi 1 12 1 4460 410n
+preplace netloc mipi_csi2_rx_video_out 1 3 1 940 700n
+preplace netloc mipi_phy_if_0_1 1 0 3 NJ 700 NJ 700 NJ
+preplace netloc overlay_0_m_axis 1 7 1 2310 760n
+preplace netloc raw10to8_M_AXIS 1 4 1 N 730
+preplace netloc smc_cnn_M00_AXI 1 9 7 3100 590 NJ 590 4090J 740 4450J 660 NJ 660 NJ 660 5350
+preplace netloc smc_cnn_M01_AXI 1 15 1 5350 850n
+preplace netloc smc_cnnctl_M00_AXI 1 13 1 4760 790n
+preplace netloc smc_ctrl_M00_AXI 1 11 1 4080 630n
+preplace netloc smc_ctrl_M01_AXI 1 2 10 640 610 NJ 610 1300J 620 NJ 620 2030J 610 NJ 610 NJ 610 NJ 610 NJ 610 4040
+preplace netloc smc_ctrl_M02_AXI 1 4 8 1320 640 NJ 640 NJ 640 NJ 640 NJ 640 NJ 640 3760J 600 4050
+preplace netloc smc_ctrl_M03_AXI 1 7 5 2340 630 NJ 630 3050J 580 NJ 580 4060
+preplace netloc smc_ctrl_M04_AXI 1 11 2 N 750 NJ
+preplace netloc smc_ctrl_M05_AXI 1 11 5 N 770 4430J 670 NJ 670 NJ 670 5370J
+preplace netloc smc_ctrl_M06_AXI 1 11 1 4070 430n
+preplace netloc smc_ctrl_M07_AXI 1 6 6 2090 900 NJ 900 2740J 880 NJ 880 NJ 880 4040
+preplace netloc smc_io_M00_AXI 1 16 1 5710 950n
+preplace netloc smc_mem_M00_AXI 1 9 1 3090 981n
+preplace netloc video_bc_M00_AXIS 1 6 1 2040 530n
+preplace netloc video_bc_M01_AXIS 1 6 6 2020 410 NJ 410 NJ 410 NJ 410 NJ 410 NJ
+preplace netloc zynq_ps_M_AXI_HPM0_FPD 1 10 1 3720 710n
+levelinfo -pg 1 0 120 410 790 1130 1490 1870 2200 2520 2910 3400 3900 4260 4620 4920 5210 5530 5850 6210 6360
+pagesize -pg 1 -db -bbox -sgen -130 0 6500 1150
+"
+}
+{
+   "da_bram_cntlr_cnt":"1",
+   "da_zynq_ultra_ps_e_cnt":"1"
+}
