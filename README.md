@@ -28,6 +28,17 @@ Camera Arducam IMX519 → pipeline video trong PL → CNN INT8 `leafres96` (15 l
 - AMD Vivado + Vitis **2025.1** (part `xck26-sfvc784-2LV-c`)
 - Kria KV260, camera Arducam IMX519, màn hình HDMI, cáp micro-USB (JTAG + UART), cáp Ethernet
 
+## Tải về
+
+Workspace Vitis có đường dẫn rất sâu (dài hơn 260 ký tự nếu đặt trong thư mục tên dài), nên trình giải nén có sẵn của Windows báo file ZIP "invalid" và Vitis/CMake dễ lỗi khi build. Hãy đặt repo ở **thư mục ngắn, không có dấu cách**, ví dụ `D:\kv260`.
+
+- **Cách nên dùng — `git clone`** (PowerShell):
+  ```powershell
+  git config --global core.longpaths true
+  git clone https://github.com/bachtran26/Real-Time-Plant-Leaf-Disease-Recognition-on-Kria-KV260-FPGA-with-RTL-CNN-Accelerator.git D:\kv260
+  ```
+- **Nếu tải *Download ZIP*:** giải nén bằng [7-Zip](https://www.7-zip.org/) (không bị giới hạn 260 ký tự), rồi chuyển nội dung thư mục `…-main` vào thư mục ngắn như `D:\kv260`.
+
 ## Chạy trên board
 
 1. Cắm camera, HDMI, Ethernet và micro-USB vào KV260, cấp nguồn. Mở terminal UART1 của board (115200 8N1).
